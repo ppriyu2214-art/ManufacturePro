@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ManufacturePro – Precision Engineering &amp; Industrial Automation</title>
+  <meta name="description" content="ManufacturePro delivers world-class precision manufacturing, industrial automation, quality assurance, and custom engineering solutions across 30+ countries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --clr-bg-deep:    #0a0e14;
+      --clr-bg-main:    #0d1117;
+      --clr-bg-card:    #161b22;
+      --clr-bg-raised:  #1c2128;
+      --clr-text:       #e6edf3;
+      --clr-text-muted: #8b949e;
+      --clr-accent:     #f97316;
+      --clr-accent2:    #fbbf24;
+      --clr-accent3:    #06b6d4;
+      --clr-purple:     #8b5cf6;
+      --clr-border:     #30363d;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--clr-bg-main);
+      color: var(--clr-text);
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--clr-bg-deep); }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--clr-accent), var(--clr-purple)); border-radius: 3px; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    @media(min-width:1024px){ .container { padding: 0 2rem; } }
+
+    /* ─── TYPOGRAPHY HELPERS ─── */
+    .gradient-text {
+      background: linear-gradient(135deg, var(--clr-accent) 0%, var(--clr-accent2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .cyan-text {
+      background: linear-gradient(135deg, var(--clr-accent3) 0%, var(--clr-purple) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .text-glow { filter: drop-shadow(0 0 18px rgba(249,115,22,0.7)); }
+
+    /* ─── NOISE TEXTURE ─── */
+    .noise-bg::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 128px 128px;
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: .85rem;
+      letter-spacing: .14em; text-transform: uppercase;
+      height: 3rem; padding: 0 2rem; border-radius: .5rem;
+      cursor: pointer; border: none; position: relative; overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.25) 50%, transparent 60%);
+      transform: translateX(-100%); transition: transform .5s;
+    }
+    .btn:hover::after { transform: translateX(100%); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent2));
+      color: #000;
+      box-shadow: 0 0 24px rgba(249,115,22,.4), 0 4px 20px rgba(0,0,0,.5);
+    }
+    .btn-primary:hover { box-shadow: 0 0 40px rgba(249,115,22,.7), 0 8px 28px rgba(0,0,0,.6); }
+    .btn-glass {
+      background: rgba(255,255,255,.05); color: var(--clr-text);
+      border: 1px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .btn-glass:hover {
+      border-color: var(--clr-accent3);
+      box-shadow: 0 0 20px rgba(6,182,212,.25), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center;
+      padding: .7rem 1.5rem;
+      background: rgba(10,14,20,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(48,54,61,.6);
+      transition: box-shadow .3s;
+    }
+    #navbar::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent2), var(--clr-accent3), var(--clr-purple));
+      background-size: 200% 100%; animation: shiftGrad 4s linear infinite;
+    }
+    @keyframes shiftGrad { 0%{background-position:0%} 100%{background-position:200%} }
+    #navbar.scrolled { box-shadow: 0 4px 40px rgba(0,0,0,.6); }
+    .nav-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.2rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      background: linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      flex-shrink: 0;
+    }
+    .nav-links { display: flex; align-items: center; gap: .1rem; margin-left: auto; }
+    .nav-link {
+      background: none; border: none; font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--clr-text-muted); padding: .5rem .75rem; border-radius: .4rem;
+      cursor: pointer; position: relative; transition: color .2s;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 0; height: 2px;
+      background: linear-gradient(90deg,var(--clr-accent),var(--clr-accent2));
+      border-radius: 2px; transition: width .3s;
+    }
+    .nav-link:hover { color: var(--clr-text); }
+    .nav-link:hover::after, .nav-link.active::after { width: 80%; }
+    .nav-link.active { color: var(--clr-accent); }
+    .nav-cta {
+      margin-left: .5rem;
+      background: linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));
+      color: #000; border: none; font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: .5rem 1.25rem; border-radius: .4rem; cursor: pointer;
+      transition: box-shadow .2s;
+    }
+    .nav-cta:hover { box-shadow: 0 0 20px rgba(249,115,22,.5); }
+    .hamburger {
+      display: none; background: rgba(255,255,255,.05);
+      border: 1px solid var(--clr-border); color: var(--clr-text-muted);
+      border-radius: .4rem; padding: .4rem .65rem;
+      cursor: pointer; margin-left: auto; font-size: 1.1rem;
+      align-items: center;
+    }
+    @media(max-width:767px){ .nav-links{display:none;} .hamburger{display:flex;} }
+
+    /* ─── MOBILE DRAWER ─── */
+    #mobile-overlay {
+      display:none; position:fixed; inset:0;
+      background: rgba(0,0,0,.7); z-index:190;
+      backdrop-filter: blur(4px);
+    }
+    #mobile-overlay.open { display: block; }
+    #mobile-menu {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: 80%; max-width: 300px;
+      background: linear-gradient(160deg,#0d1117 0%,#161b22 100%);
+      z-index: 200; padding: 1.5rem;
+      display: flex; flex-direction: column; gap: .25rem;
+      border-right: 1px solid var(--clr-border);
+      transform: translateX(-100%); transition: transform .3s cubic-bezier(.4,0,.2,1);
+    }
+    #mobile-menu.open { transform: translateX(0); }
+    .mobile-close {
+      align-self: flex-end; background: none; border: none;
+      color: var(--clr-text-muted); font-size: 1.5rem;
+      cursor: pointer; margin-bottom: .75rem;
+    }
+    .mobile-link {
+      background: none; border: none; font-family: 'Rajdhani', sans-serif;
+      font-size: .9rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--clr-text-muted); padding: .75rem 1rem; border-radius: .4rem;
+      cursor: pointer; text-align: left;
+      transition: color .2s, background .2s, border-left-color .2s;
+      border-left: 3px solid transparent;
+    }
+    .mobile-link:hover { color: var(--clr-accent); background: rgba(249,115,22,.07); border-left-color: var(--clr-accent); }
+
+    /* ─── PAGE SWITCHING ─── */
+    .page { display: none; padding-top: 60px; }
+    .page.active { display: block; }
+
+    /* ─── HERO ─── */
+    #hero-section {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    #hero-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: rgba(10,14,20,0.75);
+    }
+    /* Mesh grid */
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at 50% 50%, black 40%, transparent 80%);
+    }
+    /* Radial glows */
+    .hero-glow-orange {
+      position: absolute; z-index: 2; pointer-events: none;
+      width: 800px; height: 800px; border-radius: 50%;
+      top: -200px; right: -200px;
+      background: radial-gradient(circle, rgba(249,115,22,.22) 0%, transparent 70%);
+      animation: floatGlow 8s ease-in-out infinite;
+    }
+    .hero-glow-cyan {
+      position: absolute; z-index: 2; pointer-events: none;
+      width: 700px; height: 700px; border-radius: 50%;
+      bottom: -200px; left: -150px;
+      background: radial-gradient(circle, rgba(6,182,212,.18) 0%, transparent 70%);
+      animation: floatGlow 10s ease-in-out infinite reverse;
+    }
+    .hero-glow-purple {
+      position: absolute; z-index: 2; pointer-events: none;
+      width: 600px; height: 600px; border-radius: 50%;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      background: radial-gradient(circle, rgba(139,92,246,.1) 0%, transparent 65%);
+      animation: floatGlow 12s ease-in-out infinite;
+    }
+    @keyframes floatGlow {
+      0%,100% { transform: scale(1) translateY(0); opacity: .8; }
+      50% { transform: scale(1.15) translateY(-20px); opacity: 1; }
+    }
+    .hero-glow-purple { animation: floatGlowCenter 12s ease-in-out infinite; }
+    @keyframes floatGlowCenter {
+      0%,100%{ transform: translate(-50%,-50%) scale(1); opacity:.6; }
+      50%{ transform: translate(-50%,-50%) scale(1.2); opacity:1; }
+    }
+    /* Scan line */
+    .hero-scan {
+      position: absolute; left: 0; right: 0; height: 2px; z-index: 4;
+      background: linear-gradient(90deg, transparent, var(--clr-accent3), transparent);
+      box-shadow: 0 0 20px var(--clr-accent3), 0 0 40px rgba(6,182,212,.4);
+      animation: scanLine 6s linear infinite;
+      top: 0;
+    }
+    @keyframes scanLine {
+      0%   { top: 0%; opacity: 0; }
+      5%   { opacity: 1; }
+      95%  { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    /* Particles */
+    .hero-particles { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+    .particle {
+      position: absolute; bottom: -10px;
+      width: 3px; height: 3px; border-radius: 50%;
+      background: var(--clr-accent);
+      animation: riseParticle linear infinite;
+      opacity: 0;
+    }
+    .particle:nth-child(odd) { background: var(--clr-accent3); }
+    .particle:nth-child(3n) { background: var(--clr-purple); }
+    @keyframes riseParticle {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: .6; }
+      100% { transform: translateY(-100vh) translateX(var(--drift,20px)); opacity: 0; }
+    }
+    /* Hero content */
+    .hero-content {
+      position: relative; z-index: 10;
+      max-width: 1200px; margin: 0 auto;
+      padding: 6rem 1.5rem 8rem; width: 100%;
+      animation: heroSlideUp .9s cubic-bezier(.4,0,.2,1) both;
+    }
+    @keyframes heroSlideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: .6rem;
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--clr-accent); font-weight: 600;
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .hero-eyebrow-line { flex: 0 0 2.5rem; height: 1px; background: linear-gradient(90deg,var(--clr-accent),transparent); }
+    .hero-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--clr-accent); box-shadow: 0 0 10px var(--clr-accent); animation: blink 2s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.2;} }
+    .hero-h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(2.8rem,8vw,5.5rem);
+      font-weight: 700; text-transform: uppercase; line-height: 1.0;
+      color: var(--clr-text); margin-bottom: 1.5rem; max-width: 680px;
+      letter-spacing: -.01em;
+    }
+    .hero-h1 .accent-word {
+      background: linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      filter: drop-shadow(0 0 20px rgba(249,115,22,.6));
+    }
+    .hero-p {
+      color: var(--clr-text-muted); font-size: clamp(.9rem,2.5vw,1.1rem);
+      line-height: 1.8; margin-bottom: 2.5rem; max-width: 500px;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: .85rem; margin-bottom: 2rem; }
+    .hero-certs { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .cert-pill {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--clr-accent3); border: 1px solid rgba(6,182,212,.3);
+      background: rgba(6,182,212,.07); border-radius: 999px; padding: .25rem .85rem;
+    }
+    /* Bottom fade */
+    .hero-bottom-fade {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 120px; z-index: 5;
+      background: linear-gradient(to bottom, transparent, var(--clr-bg-main));
+    }
+    /* Scroll indicator */
+    .hero-scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      z-index: 10; display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      color: var(--clr-text-muted); font-size: .65rem; letter-spacing: .16em; text-transform: uppercase;
+      animation: fadeInDelay 2s ease both;
+    }
+    @keyframes fadeInDelay { from{opacity:0} to{opacity:1} }
+    .scroll-wheel {
+      width: 22px; height: 36px; border: 1px solid rgba(255,255,255,.25); border-radius: 11px;
+      display: flex; justify-content: center; padding-top: 5px;
+    }
+    .scroll-dot {
+      width: 4px; height: 8px; background: var(--clr-accent); border-radius: 2px;
+      animation: scrollDot 2s ease-in-out infinite;
+    }
+    @keyframes scrollDot {
+      0%,100%{transform:translateY(0);opacity:1}
+      50%{transform:translateY(10px);opacity:.3}
+    }
+
+    /* ─── ANGLED SECTION DIVIDER ─── */
+    .angled-top {
+      clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 100%);
+      margin-top: -4%;
+      position: relative; z-index: 2;
+    }
+    .angled-top-rev {
+      clip-path: polygon(0 0, 100% 6%, 100% 100%, 0 100%);
+      margin-top: -4%;
+      position: relative; z-index: 2;
+    }
+
+    /* ─── SECTION HEADER ─── */
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-eyebrow {
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--clr-accent3); font-weight: 600; font-size: .7rem;
+      letter-spacing: .22em; text-transform: uppercase;
+      display: flex; align-items: center; justify-content: center; gap: .6rem;
+    }
+    .section-eyebrow::before, .section-eyebrow::after {
+      content: ''; flex: 0 0 1.5rem; height: 1px;
+      background: linear-gradient(90deg,transparent,var(--clr-accent3));
+    }
+    .section-eyebrow::after { background: linear-gradient(90deg,var(--clr-accent3),transparent); }
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(1.6rem,4vw,2.8rem);
+      font-weight: 700; text-transform: uppercase; color: var(--clr-text);
+      margin: .5rem 0; letter-spacing: .02em;
+    }
+    .section-bar {
+      width: 3.5rem; height: 3px;
+      background: linear-gradient(90deg,var(--clr-accent),var(--clr-accent2));
+      border-radius: 2px; margin: .85rem auto 0;
+      box-shadow: 0 0 14px rgba(249,115,22,.55);
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── NAV CARDS ─── */
+    #nav-cards-section { background: var(--clr-bg-deep); padding: 5rem 1rem; position: relative; z-index: 2; }
+    .nav-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+      gap: 1.25rem; margin-top: 1rem;
+    }
+    .nav-card {
+      background: var(--clr-bg-card); border-radius: 1rem; padding: 1.75rem;
+      cursor: pointer; text-align: left; position: relative; overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+      border: 1px solid transparent;
+      background-clip: padding-box;
+    }
+    .nav-card::before {
+      content: ''; position: absolute; inset: -2px; border-radius: calc(1rem + 2px);
+      background: conic-gradient(from var(--angle), var(--clr-accent), var(--clr-accent2), var(--clr-accent3), var(--clr-purple), var(--clr-accent));
+      z-index: -1; opacity: 0;
+      transition: opacity .3s;
+      animation: rotateBorder 3s linear infinite;
+    }
+    .nav-card:hover::before { opacity: 1; }
+    @keyframes rotateBorder { to { --angle: 360deg; } }
+    .nav-card:hover {
+      transform: translateY(-6px) perspective(800px) rotateX(2deg);
+      box-shadow: 0 20px 50px rgba(0,0,0,.5), 0 0 20px rgba(249,115,22,.1);
+    }
+    .nav-card-icon { font-size: 1.6rem; margin-bottom: .9rem; }
+    .nav-card h3 {
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--clr-text); font-size: .82rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .1em; margin-bottom: .4rem;
+    }
+    .nav-card p { color: var(--clr-text-muted); font-size: .78rem; line-height: 1.55; }
+    .nav-card-arrow {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--clr-accent); font-size: .7rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase; margin-top: .85rem;
+      transition: gap .2s;
+    }
+    .nav-card:hover .nav-card-arrow { gap: .5rem; }
+
+    /* ─── STATS ─── */
+    #stats-section { background: var(--clr-bg-main); padding: 5rem 1rem; position: relative; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; margin-top: 2rem;
+    }
+    @media(min-width:640px){ .stats-grid { grid-template-columns: repeat(4,1fr); } }
+    .stat-item {
+      background: var(--clr-bg-card);
+      border-radius: .75rem 0 .75rem .75rem;
+      border-top: 2px solid var(--clr-accent3);
+      border-left: 1px solid rgba(6,182,212,.15);
+      border-right: 1px solid var(--clr-border);
+      border-bottom: 1px solid var(--clr-border);
+      padding: 1.75rem 1rem; text-align: center;
+      position: relative; overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .stat-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(6,182,212,.08) 0%, transparent 65%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .stat-item:hover { transform: translateY(-5px); box-shadow: 0 0 30px rgba(6,182,212,.18), 0 12px 30px rgba(0,0,0,.4); }
+    .stat-item:hover::after { opacity: 1; }
+    .stat-icon { font-size: 1.5rem; margin-bottom: .5rem; }
+    .stat-num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(2.2rem,5vw,3.2rem); font-weight: 700;
+      background: linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .stat-label {
+      font-size: .64rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--clr-text-muted); font-weight: 600; margin-top: .35rem;
+    }
+
+    /* ─── PAGE HERO BANNER ─── */
+    .page-hero {
+      position: relative; padding: 5rem 1rem;
+      background: var(--clr-bg-deep); overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .page-hero-glow {
+      position: absolute; width: 600px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(249,115,22,.12) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .page-hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; }
+    .page-hero-sub {
+      color: var(--clr-text-muted); text-align: center;
+      max-width: 620px; margin: 0 auto; font-size: .88rem; line-height: 1.8;
+    }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: .72rem; font-weight: 600; color: var(--clr-text-muted);
+      background: rgba(255,255,255,.04); border: 1px solid var(--clr-border);
+      border-left: 3px solid var(--clr-accent);
+      border-radius: 999px; padding: .4rem 1rem;
+      cursor: pointer; transition: color .2s, border-color .2s, background .2s;
+      margin-bottom: 2rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .back-btn:hover { color: var(--clr-accent); border-color: rgba(249,115,22,.6); background: rgba(249,115,22,.06); }
+
+    /* ─── SERVICE CARDS ─── */
+    .services-list { display: flex; flex-direction: column; gap: 2rem; }
+    .service-card {
+      background: var(--clr-bg-card); border-radius: 1rem; overflow: hidden;
+      border: 1px solid var(--clr-border);
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+      position: relative;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: -2px; border-radius: calc(1rem + 2px); z-index: -1;
+      background: conic-gradient(from var(--angle),var(--clr-accent),var(--clr-accent2),var(--clr-accent3),var(--clr-purple),var(--clr-accent));
+      opacity: 0; transition: opacity .3s;
+      animation: rotateBorder 3s linear infinite;
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    .service-inner { display: grid; }
+    @media(min-width:768px){ .service-inner.has-img { grid-template-columns: 1fr 1fr; } }
+    .service-img { height: 220px; overflow: hidden; }
+    @media(min-width:768px){ .service-img { height: auto; } }
+    .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+    .service-card:hover .service-img img { transform: scale(1.08); }
+    .service-body { padding: 2rem; display: flex; flex-direction: column; justify-content: center; }
+    .service-tag {
+      display: inline-block; font-family: 'Rajdhani',sans-serif;
+      font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--clr-accent3); background: rgba(6,182,212,.1); border: 1px solid rgba(6,182,212,.25);
+      border-radius: .3rem; padding: .2rem .75rem; margin-bottom: 1rem; width: fit-content;
+    }
+    .service-icon { font-size: 1.75rem; margin-bottom: .65rem; }
+    .service-title {
+      font-family: 'Rajdhani',sans-serif;
+      font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em;
+      background: linear-gradient(135deg,var(--clr-text),var(--clr-text-muted));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      margin-bottom: .65rem;
+    }
+    .service-desc { color: var(--clr-text-muted); font-size: .82rem; line-height: 1.7; margin-bottom: 1.1rem; }
+    .service-features { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .service-features li {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .78rem; color: var(--clr-text-muted);
+    }
+    .service-features li::before {
+      content: ''; flex-shrink: 0;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--clr-accent3);
+      box-shadow: 0 0 8px var(--clr-accent3);
+    }
+
+    /* ─── TABS ─── */
+    .tabs-list {
+      display: flex;
+      background: var(--clr-bg-card);
+      border: 1px solid var(--clr-border);
+      border-radius: .625rem; padding: .25rem; margin-bottom: 2.5rem;
+    }
+    .tab-btn {
+      flex: 1; padding: .65rem;
+      font-family: 'Rajdhani',sans-serif; font-size: .72rem;
+      font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      background: none; border: none; color: var(--clr-text-muted);
+      border-radius: .4rem; cursor: pointer; transition: background .2s, color .2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));
+      color: #000;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* ─── GRID HELPERS ─── */
+    .grid-2 { display: grid; gap: 2rem; }
+    @media(min-width:768px){ .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .grid-3 { display: grid; gap: 1.25rem; }
+    @media(min-width:640px){ .grid-3 { grid-template-columns: repeat(2,1fr); } }
+    @media(min-width:1024px){ .grid-3 { grid-template-columns: repeat(3,1fr); } }
+    .grid-4 { display: grid; gap: 1rem; }
+    @media(min-width:640px){ .grid-4 { grid-template-columns: repeat(2,1fr); } }
+    @media(min-width:1024px){ .grid-4 { grid-template-columns: repeat(4,1fr); } }
+
+    /* ─── ABOUT ─── */
+    .about-img { border-radius: 1rem; overflow: hidden; border: 1px solid var(--clr-border); position: relative; }
+    .about-img img { width: 100%; height: 300px; object-fit: cover; display: block; }
+    @media(min-width:768px){ .about-img img { height: 380px; } }
+    .about-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top right, rgba(249,115,22,.12), transparent);
+      pointer-events: none;
+    }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+    .check-list li { display: flex; align-items: center; gap: .65rem; font-size: .82rem; color: var(--clr-text-muted); }
+    .check-list li::before {
+      content: ''; flex-shrink: 0; width: 16px; height: 16px; border-radius: .25rem;
+      background: rgba(6,182,212,.12); border: 1px solid rgba(6,182,212,.4);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 8px rgba(6,182,212,.2);
+    }
+
+    /* ─── TEAM ─── */
+    .team-card {
+      background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+      border-radius: 1rem; padding: 1.5rem; text-align: center;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .team-card:hover { border-color: rgba(139,92,246,.5); transform: translateY(-5px); box-shadow: 0 0 25px rgba(139,92,246,.15), 0 12px 30px rgba(0,0,0,.4); }
+    .team-avatar {
+      width: 4.5rem; height: 4.5rem; border-radius: 50%;
+      background: linear-gradient(135deg,rgba(249,115,22,.15),rgba(139,92,246,.15));
+      border: 2px solid;
+      border-color: var(--clr-accent);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--clr-accent); font-family: 'Rajdhani',sans-serif;
+      font-weight: 700; font-size: 1.25rem;
+      margin: 0 auto 1rem;
+      box-shadow: 0 0 20px rgba(249,115,22,.2);
+    }
+    .team-name { color: var(--clr-text); font-family: 'Rajdhani',sans-serif; font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3rem; }
+    .team-role { color: var(--clr-accent); font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .4rem; }
+    .team-years { color: var(--clr-text-muted); font-size: .72rem; }
+
+    /* ─── MISSION ─── */
+    .mission-card {
+      background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+      border-radius: 1rem; padding: 1.75rem;
+      transition: border-color .3s, transform .3s;
+      position: relative; overflow: hidden;
+    }
+    .mission-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg,var(--clr-accent),var(--clr-accent2));
+      opacity: 0; transition: opacity .3s;
+    }
+    .mission-card:hover::before { opacity: 1; }
+    .mission-card:hover { border-color: rgba(249,115,22,.3); transform: translateY(-4px); }
+    .mission-card h3 {
+      font-family: 'Rajdhani',sans-serif;
+      color: var(--clr-accent2); font-weight: 700; font-size: .75rem;
+      letter-spacing: .16em; text-transform: uppercase; margin-bottom: .8rem;
+    }
+    .mission-card p { color: var(--clr-text-muted); font-size: .82rem; line-height: 1.75; }
+
+    /* ─── INDUSTRY CARDS ─── */
+    .industry-card {
+      background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+      border-radius: 1rem; overflow: hidden;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .industry-card:hover {
+      border-color: rgba(6,182,212,.4);
+      box-shadow: 0 0 30px rgba(6,182,212,.1), 0 20px 50px rgba(0,0,0,.5);
+      transform: translateY(-5px);
+    }
+    .industry-inner { display: grid; }
+    @media(min-width:640px){ .industry-inner { grid-template-columns: 1fr 1fr; } }
+    .industry-img { height: 220px; overflow: hidden; position: relative; }
+    @media(min-width:640px){ .industry-img { height: auto; min-height: 300px; } }
+    .industry-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+    .industry-card:hover .industry-img img { transform: scale(1.08); }
+    .industry-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(22,27,34,.5), transparent);
+    }
+    .industry-body { padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .industry-label {
+      display: flex; align-items: center; gap: .45rem;
+      font-family: 'Rajdhani',sans-serif;
+      font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+      color: var(--clr-text); margin-bottom: .75rem; letter-spacing: .06em;
+    }
+    .industry-label .icon { color: var(--clr-accent); font-size: 1.3rem; }
+    .industry-desc { color: var(--clr-text-muted); font-size: .8rem; line-height: 1.75; margin-bottom: 1rem; }
+    .industry-caps { list-style: none; display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1.25rem; }
+    .industry-caps li { display: flex; align-items: center; gap: .45rem; font-size: .78rem; color: var(--clr-text-muted); }
+    .industry-caps li::before { content: '›'; color: var(--clr-accent3); font-size: 1rem; }
+    .industry-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: .5rem; }
+    .ind-stat { background: var(--clr-bg-raised); border: 1px solid var(--clr-border); border-radius: .5rem; padding: .6rem; text-align: center; }
+    .ind-stat-val { font-family: 'Rajdhani',sans-serif; color: var(--clr-accent); font-weight: 700; font-size: .9rem; }
+    .ind-stat-label { color: var(--clr-text-muted); font-size: .62rem; }
+
+    /* ─── WHY US CARDS ─── */
+    .why-card {
+      background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+      border-radius: 1rem; padding: 1.75rem;
+      display: flex; flex-direction: column; gap: .85rem;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+      position: relative; overflow: hidden;
+    }
+    .why-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 100%, rgba(249,115,22,.05) 0%, transparent 60%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .why-card:hover::after { opacity: 1; }
+    .why-card:hover { border-color: rgba(249,115,22,.35); transform: translateY(-5px); box-shadow: 0 0 25px rgba(249,115,22,.1), 0 12px 30px rgba(0,0,0,.4); }
+    .why-icon {
+      width: 3.25rem; height: 3.25rem; border-radius: .75rem;
+      background: linear-gradient(135deg, rgba(249,115,22,.12), rgba(251,191,36,.08));
+      border: 1px solid rgba(249,115,22,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .why-title {
+      font-family: 'Rajdhani',sans-serif;
+      color: var(--clr-text); font-weight: 700; font-size: .85rem;
+      text-transform: uppercase; letter-spacing: .08em;
+    }
+    .why-desc { color: var(--clr-text-muted); font-size: .8rem; line-height: 1.75; }
+
+    /* ─── CONTACT ─── */
+    .contact-layout { display: grid; gap: 1.75rem; }
+    @media(min-width:900px){ .contact-layout { grid-template-columns: 1fr 380px; } }
+    .contact-form-wrap {
+      background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+      border-radius: 1rem; padding: 2rem;
+    }
+    .contact-form-title {
+      font-family: 'Rajdhani',sans-serif;
+      color: var(--clr-text); font-weight: 700; font-size: 1rem;
+      text-transform: uppercase; letter-spacing: .1em; margin-bottom: .4rem;
+    }
+    .contact-form-sub { color: var(--clr-text-muted); font-size: .78rem; margin-bottom: 1.5rem; }
+    .form-row { display: grid; gap: .75rem; margin-bottom: .75rem; }
+    @media(min-width:500px){ .form-row { grid-template-columns: 1fr 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: .3rem; }
+    .form-input, .form-textarea {
+      background: var(--clr-bg-raised); border: 1px solid var(--clr-border);
+      color: var(--clr-text); font-family: inherit; font-size: .82rem;
+      border-radius: .5rem; padding: .75rem 1rem; outline: none;
+      transition: border-color .2s, box-shadow .2s; width: 100%;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--clr-accent3);
+      box-shadow: 0 0 0 3px rgba(6,182,212,.15);
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--clr-text-muted); }
+    .form-textarea { resize: none; height: 145px; }
+    .form-error { color: #f87171; font-size: .7rem; }
+    .contact-info-wrap { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-info-card {
+      background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+      border-radius: 1rem; padding: 1.25rem;
+    }
+    .contact-info-title {
+      font-family: 'Rajdhani',sans-serif;
+      color: var(--clr-text); font-weight: 700; font-size: .75rem;
+      letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: .75rem;
+      font-size: .8rem; color: var(--clr-text-muted); margin-bottom: .9rem;
+    }
+    .contact-item:last-child { margin-bottom: 0; }
+    .contact-item-icon { color: var(--clr-accent); flex-shrink: 0; margin-top: 2px; font-size: 1.1rem; }
+    .contact-item strong { color: var(--clr-text); display: block; margin-bottom: .1rem; font-size: .78rem; }
+    .map-card {
+      background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+      border-radius: 1rem; padding: 1.5rem;
+      display: flex; flex-direction: column; align-items: center;
+      gap: .5rem; text-align: center; flex: 1; min-height: 180px;
+    }
+    .map-icon { font-size: 2rem; }
+    .map-title { font-family: 'Rajdhani',sans-serif; color: var(--clr-text); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .map-sub { color: var(--clr-text-muted); font-size: .72rem; }
+    .map-badges { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-top: .5rem; }
+    .map-badge {
+      font-size: .62rem; color: var(--clr-accent3);
+      background: rgba(6,182,212,.08); border: 1px solid rgba(6,182,212,.25);
+      border-radius: 999px; padding: .18rem .65rem;
+    }
+
+    /* ─── CTA STRIP ─── */
+    .cta-strip {
+      background: var(--clr-bg-deep); padding: 3.5rem 1rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-strip::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(249,115,22,.08) 0%, transparent 70%);
+    }
+    .cta-strip h2 {
+      font-family: 'Rajdhani',sans-serif;
+      font-size: clamp(1.1rem,3vw,1.7rem); font-weight: 700; text-transform: uppercase;
+      color: var(--clr-text); margin-bottom: .75rem; letter-spacing: .06em;
+    }
+    .cta-strip p { color: var(--clr-text-muted); font-size: .85rem; margin-bottom: 1.75rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--clr-bg-deep);
+      border-top: 1px solid var(--clr-border);
+      padding: 3.5rem 1rem 1.5rem;
+      position: relative;
+    }
+    footer::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg,transparent,var(--clr-accent),var(--clr-accent3),transparent);
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid {
+      display: grid; gap: 2rem;
+      grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
+      margin-bottom: 2.5rem;
+    }
+    .footer-brand-name {
+      font-family: 'Rajdhani',sans-serif;
+      font-size: 1.15rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      margin-bottom: .6rem;
+      background: linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .footer-brand-desc { color: var(--clr-text-muted); font-size: .78rem; line-height: 1.65; margin-bottom: 1rem; }
+    .footer-socials { display: flex; gap: .5rem; }
+    .social-btn {
+      width: 2.25rem; height: 2.25rem; border-radius: .4rem;
+      background: rgba(255,255,255,.04); border: 1px solid var(--clr-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--clr-text-muted); font-size: .85rem; cursor: pointer;
+      transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
+    }
+    .social-btn:hover { color: var(--clr-accent); background: rgba(249,115,22,.08); border-color: rgba(249,115,22,.3); box-shadow: 0 0 12px rgba(249,115,22,.2); }
+    .footer-col-title {
+      font-family: 'Rajdhani',sans-serif;
+      color: var(--clr-text); font-weight: 700; font-size: .72rem;
+      letter-spacing: .16em; text-transform: uppercase; margin-bottom: .9rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .footer-links li button {
+      background: none; border: none; color: var(--clr-text-muted);
+      font-family: inherit; font-size: .78rem; cursor: pointer; padding: 0;
+      transition: color .2s; text-align: left;
+    }
+    .footer-links li button:hover { color: var(--clr-accent); }
+    .footer-newsletter { display: flex; gap: .5rem; }
+    .footer-newsletter input {
+      flex: 1; background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+      color: var(--clr-text); font-family: inherit; font-size: .78rem;
+      padding: .55rem .8rem; border-radius: .4rem; outline: none;
+      transition: border-color .2s;
+    }
+    .footer-newsletter input:focus { border-color: var(--clr-accent3); }
+    .footer-newsletter input::placeholder { color: var(--clr-text-muted); }
+    .footer-newsletter button {
+      background: linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));
+      color: #000; border: none; border-radius: .4rem;
+      padding: .55rem 1rem; font-family: 'Rajdhani',sans-serif;
+      font-size: .72rem; font-weight: 700; cursor: pointer; transition: box-shadow .2s; letter-spacing: .1em;
+    }
+    .footer-newsletter button:hover { box-shadow: 0 0 16px rgba(249,115,22,.4); }
+    .footer-bottom {
+      border-top: 1px solid var(--clr-border); padding-top: 1.25rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: .5rem;
+    }
+    .footer-copy { color: var(--clr-text-muted); font-size: .72rem; }
+    .footer-certs { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .cert-badge {
+      font-family: 'Rajdhani',sans-serif;
+      font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--clr-accent2); border: 1px solid rgba(251,191,36,.25);
+      border-radius: .25rem; padding: .15rem .55rem;
+    }
+
+    /* ─── HELPERS ─── */
+    .bg-deep { background: var(--clr-bg-deep); }
+    .bg-main { background: var(--clr-bg-main); }
+    .py-section { padding: 4.5rem 1rem; }
+    @media(min-width:640px){ .py-section { padding: 5.5rem 1.5rem; } }
+
+    /* ─── TOAST ─── */
+    #toast {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
+      background: linear-gradient(135deg,#16a34a,#15803d);
+      color: #fff; padding: .9rem 1.5rem; border-radius: .75rem;
+      font-size: .82rem; font-weight: 600;
+      box-shadow: 0 0 30px rgba(22,163,74,.4), 0 8px 32px rgba(0,0,0,.4);
+      transform: translateY(150%); opacity: 0;
+      transition: transform .45s cubic-bezier(.4,0,.2,1), opacity .45s;
+      pointer-events: none; display: flex; align-items: center; gap: .5rem;
+      border-left: 3px solid #4ade80;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="navigate('home')">ManufacturePro</div>
+  <div class="nav-links">
+    <button class="nav-link active" id="nl-home"       onclick="navigate('home')">Home</button>
+    <button class="nav-link"        id="nl-about"      onclick="navigate('about')">About</button>
+    <button class="nav-link"        id="nl-services"   onclick="navigate('services')">Services</button>
+    <button class="nav-link"        id="nl-industries" onclick="navigate('industries')">Industries</button>
+    <button class="nav-link"        id="nl-why-us"     onclick="navigate('why-us')">Why Us</button>
+    <button class="nav-cta"                            onclick="navigate('contact')">Get a Quote</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">&#9776;</button>
+</nav>
+
+<!-- MOBILE OVERLAY + DRAWER -->
+<div id="mobile-overlay" onclick="closeMobile()"></div>
+<div id="mobile-menu">
+  <button class="mobile-close" onclick="closeMobile()">&#x2715;</button>
+  <button class="mobile-link" onclick="navigate('home');closeMobile()">Home</button>
+  <button class="mobile-link" onclick="navigate('about');closeMobile()">About</button>
+  <button class="mobile-link" onclick="navigate('services');closeMobile()">Services</button>
+  <button class="mobile-link" onclick="navigate('industries');closeMobile()">Industries</button>
+  <button class="mobile-link" onclick="navigate('why-us');closeMobile()">Why Us</button>
+  <button class="mobile-link" onclick="navigate('contact');closeMobile()">Contact</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast">&#10003; Message sent! We'll respond within 2 hours.</div>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section id="hero-section">
+    <video id="hero-video" autoplay muted loop playsinline>
+      <source src="https://videos.pexels.com/video-files/3121459/3121459-uhd_2560_1440_25fps.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-glow-orange"></div>
+    <div class="hero-glow-cyan"></div>
+    <div class="hero-glow-purple"></div>
+    <div class="hero-scan"></div>
+    <!-- Particles -->
+    <div class="hero-particles" id="hero-particles"></div>
+    <!-- Content -->
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        <span class="hero-eyebrow-line"></span>
+        World-Class Manufacturing Solutions
+        <span class="hero-eyebrow-line" style="background:linear-gradient(90deg,var(--clr-accent),transparent);"></span>
+      </div>
+      <h1 class="hero-h1">
+        Engineering the<br>
+        <span class="accent-word">Future</span> of<br>Industry
+      </h1>
+      <p class="hero-p">
+        From precision components to full-scale industrial automation &mdash;
+        ManufacturePro delivers quality, speed, and innovation across every sector.
+      </p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="navigate('services')">Explore Services &rsaquo;</button>
+        <button class="btn btn-glass" onclick="navigate('contact')">Get in Touch</button>
+      </div>
+      <div class="hero-certs">
+        <span class="cert-pill">ISO 9001</span>
+        <span class="cert-pill">AS9100D</span>
+        <span class="cert-pill">IATF 16949</span>
+        <span class="cert-pill">ISO 13485</span>
+      </div>
+    </div>
+    <div class="hero-bottom-fade"></div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-wheel"><div class="scroll-dot"></div></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- Navigation Cards -->
+  <section id="nav-cards-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Explore</div>
+        <h2 class="section-title">Navigate Our <span class="gradient-text">Site</span></h2>
+        <div class="section-bar"></div>
+      </div>
+      <div class="nav-cards-grid">
+        <div class="nav-card reveal" style="transition-delay:.0s" onclick="navigate('about')">
+          <div class="nav-card-icon">&#128100;</div>
+          <h3>About Us</h3>
+          <p>25 years of industrial excellence, our team, and our mission.</p>
+          <div class="nav-card-arrow">Explore &rsaquo;</div>
+        </div>
+        <div class="nav-card reveal" style="transition-delay:.1s" onclick="navigate('services')">
+          <div class="nav-card-icon">&#9881;</div>
+          <h3>Our Services</h3>
+          <p>Precision manufacturing, automation, QA and custom engineering.</p>
+          <div class="nav-card-arrow">Explore &rsaquo;</div>
+        </div>
+        <div class="nav-card reveal" style="transition-delay:.2s" onclick="navigate('industries')">
+          <div class="nav-card-icon">&#128736;</div>
+          <h3>Industries</h3>
+          <p>Aerospace, automotive, oil &amp; gas, and medical devices.</p>
+          <div class="nav-card-arrow">Explore &rsaquo;</div>
+        </div>
+        <div class="nav-card reveal" style="transition-delay:.3s" onclick="navigate('why-us')">
+          <div class="nav-card-icon">&#11088;</div>
+          <h3>Why Choose Us</h3>
+          <p>Six reasons industry leaders choose ManufacturePro.</p>
+          <div class="nav-card-arrow">Explore &rsaquo;</div>
+        </div>
+        <div class="nav-card reveal" style="transition-delay:.4s" onclick="navigate('contact')">
+          <div class="nav-card-icon">&#9993;</div>
+          <h3>Contact</h3>
+          <p>Get a quote, ask a question, or schedule a facility tour.</p>
+          <div class="nav-card-arrow">Explore &rsaquo;</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section id="stats-section" class="angled-top">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">By The Numbers</div>
+        <h2 class="section-title">Our <span class="cyan-text">Track Record</span></h2>
+        <div class="section-bar" style="background:linear-gradient(90deg,var(--clr-accent3),var(--clr-purple));box-shadow:0 0 14px rgba(6,182,212,.55);"></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item reveal" style="transition-delay:.0s">
+          <div class="stat-icon">&#127942;</div>
+          <div class="stat-num" data-target="25" data-suffix="+">0+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:.1s">
+          <div class="stat-icon">&#128200;</div>
+          <div class="stat-num" data-target="500" data-suffix="+">0+</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:.2s">
+          <div class="stat-icon">&#128101;</div>
+          <div class="stat-num" data-target="200" data-suffix="+">0+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:.3s">
+          <div class="stat-icon">&#127758;</div>
+          <div class="stat-num" data-target="30" data-suffix="+">0+</div>
+          <div class="stat-label">Countries Served</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us Teaser -->
+  <section class="bg-deep py-section angled-top-rev" style="margin-top:0;clip-path:none;">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Our Differentiators</div>
+        <h2 class="section-title">Why <span class="gradient-text">ManufacturePro</span>?</h2>
+        <div class="section-bar"></div>
+      </div>
+      <div class="grid-3">
+        <div class="why-card reveal" style="transition-delay:.0s">
+          <div class="why-icon">&#127942;</div>
+          <div class="why-title">25 Years of Proven Excellence</div>
+          <div class="why-desc">A quarter century perfecting precision engineering. Fewer surprises, faster ramp-ups, consistent quality every order.</div>
+        </div>
+        <div class="why-card reveal" style="transition-delay:.1s">
+          <div class="why-icon">&#9203;</div>
+          <div class="why-title">Industry-Leading Lead Times</div>
+          <div class="why-desc">Prototypes in 3&ndash;5 business days. Production runs up to 40% faster than the industry average.</div>
+        </div>
+        <div class="why-card reveal" style="transition-delay:.2s">
+          <div class="why-icon">&#128737;</div>
+          <div class="why-title">Zero-Defect Quality Culture</div>
+          <div class="why-desc">Defect rate below 0.02%, backed by ISO 9001:2015 and full inspection reports with every product.</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.75rem;">
+        <button class="btn btn-primary" onclick="navigate('why-us')">See All 6 Reasons &rsaquo;</button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ===================== ABOUT PAGE ===================== -->
+<div id="page-about" class="page">
+  <div class="page-hero noise-bg">
+    <div class="page-hero-glow"></div>
+    <div class="page-hero-content">
+      <button class="back-btn" onclick="navigate('home')">&#8592; Back to Home</button>
+      <div class="section-header">
+        <div class="section-eyebrow">Our Company</div>
+        <h1 class="section-title">About <span class="gradient-text">ManufacturePro</span></h1>
+        <div class="section-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="bg-main py-section">
+    <div class="container">
+      <div class="tabs-list">
+        <button class="tab-btn active" onclick="openTab('story')">Our Story</button>
+        <button class="tab-btn" onclick="openTab('team')">Our Team</button>
+        <button class="tab-btn" onclick="openTab('mission')">Mission &amp; Values</button>
+      </div>
+
+      <div id="tab-story" class="tab-pane active">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <span style="color:var(--clr-accent3);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;">Since 1999</span>
+            <h2 style="font-family:'Rajdhani',sans-serif;font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:700;text-transform:uppercase;color:var(--clr-text);margin:.4rem 0 1.1rem;letter-spacing:.02em;">25 Years of Industrial Excellence</h2>
+            <p style="color:var(--clr-text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem;">Founded in a 3,000 sq ft Detroit workshop by engineers David Harrington and Sarah Chen, ManufacturePro began life as a specialist precision-parts supplier to the automotive industry. By 2004 the company had opened its first 50,000 sq ft production centre.</p>
+            <p style="color:var(--clr-text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1.25rem;">Today ManufacturePro operates advanced manufacturing campuses in North America, Europe, and Asia, employing over 1,200 engineers and technicians. We hold ISO 9001:2015, AS9100D, IATF 16949, and ISO 13485 certifications.</p>
+            <ul class="check-list">
+              <li>ISO 9001:2015 Certified Processes</li>
+              <li>24/7 Production Capabilities</li>
+              <li>1,200+ Engineers Worldwide</li>
+              <li>30+ Countries Served</li>
+            </ul>
+          </div>
+          <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1200&q=80" alt="ManufacturePro team" loading="lazy" />
+            <div class="about-img-overlay"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-team" class="tab-pane">
+        <div class="grid-4">
+          <div class="team-card">
+            <div class="team-avatar">DH</div>
+            <div class="team-name">David Harrington</div>
+            <div class="team-role">CEO &amp; Co-Founder</div>
+            <div class="team-years">25 yrs in manufacturing</div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar" style="border-color:var(--clr-accent3);color:var(--clr-accent3);box-shadow:0 0 20px rgba(6,182,212,.2);">SC</div>
+            <div class="team-name">Sarah Chen</div>
+            <div class="team-role">Chief Engineering Officer</div>
+            <div class="team-years">PhD Mechanical Engineering, MIT</div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar" style="border-color:var(--clr-purple);color:var(--clr-purple);box-shadow:0 0 20px rgba(139,92,246,.2);">MW</div>
+            <div class="team-name">Marcus Webb</div>
+            <div class="team-role">VP Quality &amp; Compliance</div>
+            <div class="team-years">Former Boeing QA Director</div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar" style="border-color:var(--clr-accent2);color:var(--clr-accent2);box-shadow:0 0 20px rgba(251,191,36,.2);">PN</div>
+            <div class="team-name">Priya Nair</div>
+            <div class="team-role">Director of Automation</div>
+            <div class="team-years">15 yrs robotics &amp; Industry 4.0</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-mission" class="tab-pane">
+        <div class="grid-2">
+          <div class="mission-card"><h3>Our Mission</h3><p>To deliver precision engineering solutions that empower our clients to build the future &mdash; faster, safer, and more efficiently than ever before.</p></div>
+          <div class="mission-card"><h3>Our Vision</h3><p>To be the world's most trusted precision manufacturing partner by 2030, recognised for relentless innovation and zero-defect quality.</p></div>
+          <div class="mission-card"><h3>Innovation</h3><p>We invest 8% of revenue in R&amp;D annually, ensuring our clients always benefit from the latest manufacturing technology and processes.</p></div>
+          <div class="mission-card"><h3>Integrity</h3><p>Every commitment we make &mdash; delivery date, quality standard, or cost estimate &mdash; is a promise we keep, backed by full documentation.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip">
+    <div class="container">
+      <button class="btn btn-primary" onclick="navigate('contact')">Work With Us &rsaquo;</button>
+    </div>
+  </div>
+</div><!-- /page-about -->
+
+<!-- ===================== SERVICES PAGE ===================== -->
+<div id="page-services" class="page">
+  <div class="page-hero noise-bg">
+    <div class="page-hero-glow" style="background:radial-gradient(ellipse,rgba(6,182,212,.1) 0%,transparent 70%);"></div>
+    <div class="page-hero-content">
+      <button class="back-btn" onclick="navigate('home')">&#8592; Back to Home</button>
+      <div class="section-header">
+        <div class="section-eyebrow">What We Do</div>
+        <h1 class="section-title">Core <span class="cyan-text">Services</span></h1>
+        <div class="section-bar" style="background:linear-gradient(90deg,var(--clr-accent3),var(--clr-purple));box-shadow:0 0 14px rgba(6,182,212,.55);"></div>
+      </div>
+      <p class="page-hero-sub">From precision components to full factory automation &mdash; we deliver engineering excellence across four core disciplines.</p>
+    </div>
+  </div>
+
+  <section class="bg-main py-section">
+    <div class="container">
+      <div class="services-list">
+
+        <div class="service-card reveal">
+          <div class="service-inner has-img">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" alt="Precision Manufacturing" loading="lazy" /></div>
+            <div class="service-body">
+              <span class="service-tag">ISO 9001 Certified</span>
+              <div class="service-icon">&#9881;</div>
+              <div class="service-title">Precision Manufacturing</div>
+              <p class="service-desc">State-of-the-art CNC machining and fabrication delivering tolerances down to &plusmn;0.001mm for aerospace, automotive, and industrial sectors.</p>
+              <ul class="service-features">
+                <li>CNC machining to &plusmn;0.001mm tolerance</li>
+                <li>Multi-axis milling and turning centres</li>
+                <li>Aerospace-grade aluminium, titanium &amp; Inconel</li>
+                <li>Rapid prototyping and low-volume production</li>
+                <li>Full dimensional inspection reports included</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-inner has-img">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80" alt="Industrial Automation" loading="lazy" /></div>
+            <div class="service-body">
+              <span class="service-tag">Industry 4.0 Ready</span>
+              <div class="service-icon">&#9889;</div>
+              <div class="service-title">Industrial Automation</div>
+              <p class="service-desc">End-to-end robotic systems integration, PLC programming, and smart factory solutions that maximise throughput and minimise downtime.</p>
+              <ul class="service-features">
+                <li>Robotic arm integration &amp; programming</li>
+                <li>PLC/SCADA system design and commissioning</li>
+                <li>Smart conveyor and material handling systems</li>
+                <li>Real-time OEE monitoring dashboards</li>
+                <li>Preventive maintenance scheduling AI</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-inner has-img">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80" alt="Quality Assurance" loading="lazy" /></div>
+            <div class="service-body">
+              <span class="service-tag">Zero-Defect Commitment</span>
+              <div class="service-icon">&#128737;</div>
+              <div class="service-title">Quality Assurance</div>
+              <p class="service-desc">ISO 9001-certified inspection protocols, CMM measurement, and full traceability documentation for every component we produce.</p>
+              <ul class="service-features">
+                <li>CMM 3D dimensional inspection</li>
+                <li>Non-destructive testing (NDT/NDE)</li>
+                <li>First Article Inspection (FAI) reports</li>
+                <li>Statistical process control (SPC)</li>
+                <li>Full digital traceability &amp; audit trails</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-inner">
+            <div class="service-body">
+              <span class="service-tag">Concept to Delivery</span>
+              <div class="service-icon">&#128295;</div>
+              <div class="service-title">Custom Engineering</div>
+              <p class="service-desc">From concept to production-ready prototype in record time. Our engineers partner with you at every stage of the design-to-delivery process.</p>
+              <ul class="service-features">
+                <li>Design for manufacturability (DFM) review</li>
+                <li>Concept to prototype in as little as 5 days</li>
+                <li>CAD/CAM optimisation by senior engineers</li>
+                <li>Material selection and cost engineering</li>
+                <li>Dedicated project manager for every client</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip">
+    <div class="container">
+      <h2>Ready to Start Your Project?</h2>
+      <p>Talk to our engineering team and get a tailored quote within 24 hours.</p>
+      <button class="btn btn-primary" onclick="navigate('contact')">Request a Quote &rsaquo;</button>
+    </div>
+  </div>
+</div><!-- /page-services -->
+
+<!-- ===================== INDUSTRIES PAGE ===================== -->
+<div id="page-industries" class="page">
+  <div class="page-hero noise-bg">
+    <div class="page-hero-glow" style="background:radial-gradient(ellipse,rgba(139,92,246,.1) 0%,transparent 70%);"></div>
+    <div class="page-hero-content">
+      <button class="back-btn" onclick="navigate('home')">&#8592; Back to Home</button>
+      <div class="section-header">
+        <div class="section-eyebrow">Where We Work</div>
+        <h1 class="section-title"><span class="gradient-text">Industries</span> We Serve</h1>
+        <div class="section-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="bg-main py-section">
+    <div class="container">
+      <div style="display:flex;flex-direction:column;gap:2rem;">
+
+        <div class="industry-card reveal">
+          <div class="industry-inner">
+            <div class="industry-img">
+              <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80" alt="Aerospace" loading="lazy" />
+              <div class="industry-img-overlay"></div>
+            </div>
+            <div class="industry-body">
+              <div>
+                <div class="industry-label"><span class="icon">&#9992;</span> Aerospace</div>
+                <p class="industry-desc">Trusted Tier 1 and Tier 2 supplier for commercial, defence, and space programmes. Flight-critical components to AS9100D with full FAA/EASA traceability.</p>
+                <div style="font-family:'Rajdhani',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clr-text);margin-bottom:.6rem;">Key Capabilities</div>
+                <ul class="industry-caps">
+                  <li>Structural airframe components</li>
+                  <li>Engine brackets and pylons</li>
+                  <li>Interior cabin fittings</li>
+                  <li>Satellite sub-assemblies</li>
+                  <li>Hydraulic manifold blocks</li>
+                </ul>
+              </div>
+              <div class="industry-stats">
+                <div class="ind-stat"><div class="ind-stat-val">&plusmn;0.001mm</div><div class="ind-stat-label">Part Accuracy</div></div>
+                <div class="ind-stat"><div class="ind-stat-val">99.2%</div><div class="ind-stat-label">On-time Delivery</div></div>
+                <div class="ind-stat"><div class="ind-stat-val">AS9100D</div><div class="ind-stat-label">Certified</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="industry-card reveal">
+          <div class="industry-inner">
+            <div class="industry-img">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Automotive" loading="lazy" />
+              <div class="industry-img-overlay"></div>
+            </div>
+            <div class="industry-body">
+              <div>
+                <div class="industry-label"><span class="icon">&#128663;</span> Automotive</div>
+                <p class="industry-desc">Supporting OEMs and Tier 1 suppliers with IATF 16949-compliant manufacturing across ICE, hybrid, and EV platforms.</p>
+                <div style="font-family:'Rajdhani',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clr-text);margin-bottom:.6rem;">Key Capabilities</div>
+                <ul class="industry-caps">
+                  <li>Powertrain housings &amp; brackets</li>
+                  <li>EV battery enclosures</li>
+                  <li>Suspension geometry components</li>
+                  <li>Interior trim tooling</li>
+                  <li>Prototype crash structures</li>
+                </ul>
+              </div>
+              <div class="industry-stats">
+                <div class="ind-stat"><div class="ind-stat-val">2M+</div><div class="ind-stat-label">Annual Parts</div></div>
+                <div class="ind-stat"><div class="ind-stat-val">IATF 16949</div><div class="ind-stat-label">Certified</div></div>
+                <div class="ind-stat"><div class="ind-stat-val">3&ndash;5 days</div><div class="ind-stat-label">Lead Time</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="industry-card reveal">
+          <div class="industry-inner">
+            <div class="industry-img">
+              <img src="https://netzero-events.com/wp-content/uploads/2023/11/AdobeStock_330141364-scaled.jpeg" alt="Oil and Gas" loading="lazy"
+                   onerror="this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80'" />
+              <div class="industry-img-overlay"></div>
+            </div>
+            <div class="industry-body">
+              <div>
+                <div class="industry-label"><span class="icon">&#128293;</span> Oil &amp; Gas</div>
+                <p class="industry-desc">Pressure-rated valves, manifolds, and subsea components built to API, NACE, and DNV standards for the harshest conditions on earth.</p>
+                <div style="font-family:'Rajdhani',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clr-text);margin-bottom:.6rem;">Key Capabilities</div>
+                <ul class="industry-caps">
+                  <li>Subsea wellhead components</li>
+                  <li>High-pressure valve bodies</li>
+                  <li>Pipeline flanges and couplings</li>
+                  <li>Blowout preventer parts</li>
+                  <li>Topside equipment structures</li>
+                </ul>
+              </div>
+              <div class="industry-stats">
+                <div class="ind-stat"><div class="ind-stat-val">15,000 PSI</div><div class="ind-stat-label">Pressure Rating</div></div>
+                <div class="ind-stat"><div class="ind-stat-val">API</div><div class="ind-stat-label">Certified</div></div>
+                <div class="ind-stat"><div class="ind-stat-val">3,000m</div><div class="ind-stat-label">Subsea Depth</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="industry-card reveal">
+          <div class="industry-inner">
+            <div class="industry-img">
+              <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=600&q=80" alt="Medical Devices" loading="lazy" />
+              <div class="industry-img-overlay"></div>
+            </div>
+            <div class="industry-body">
+              <div>
+                <div class="industry-label"><span class="icon">&#129657;</span> Medical Devices</div>
+                <p class="industry-desc">ISO 13485 registered cleanroom facility meeting FDA 21 CFR Part 820 and EU MDR requirements from design to delivery.</p>
+                <div style="font-family:'Rajdhani',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clr-text);margin-bottom:.6rem;">Key Capabilities</div>
+                <ul class="industry-caps">
+                  <li>Orthopaedic implant machining</li>
+                  <li>Surgical instrument components</li>
+                  <li>Catheter &amp; endoscope fittings</li>
+                  <li>Diagnostic device housings</li>
+                  <li>Drug delivery device parts</li>
+                </ul>
+              </div>
+              <div class="industry-stats">
+                <div class="ind-stat"><div class="ind-stat-val">ISO 13485</div><div class="ind-stat-label">Certified</div></div>
+                <div class="ind-stat"><div class="ind-stat-val">Class 10K</div><div class="ind-stat-label">Cleanroom</div></div>
+                <div class="ind-stat"><div class="ind-stat-val">Biocompat.</div><div class="ind-stat-label">Materials</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip">
+    <div class="container">
+      <button class="btn btn-primary" onclick="navigate('contact')">Discuss Your Industry Needs &rsaquo;</button>
+    </div>
+  </div>
+</div><!-- /page-industries -->
+
+<!-- ===================== WHY US PAGE ===================== -->
+<div id="page-why-us" class="page">
+  <div class="page-hero noise-bg">
+    <div class="page-hero-glow"></div>
+    <div class="page-hero-content">
+      <button class="back-btn" onclick="navigate('home')">&#8592; Back to Home</button>
+      <div class="section-header">
+        <div class="section-eyebrow">Our Differentiators</div>
+        <h1 class="section-title">Why <span class="gradient-text">Choose</span> ManufacturePro</h1>
+        <div class="section-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="bg-main py-section">
+    <div class="container">
+      <div class="grid-3">
+        <div class="why-card reveal" style="transition-delay:.0s"><div class="why-icon">&#127942;</div><div class="why-title">25 Years of Proven Excellence</div><div class="why-desc">Founded in 1999, our institutional knowledge means fewer surprises, faster ramp-ups, and consistent quality on every order.</div></div>
+        <div class="why-card reveal" style="transition-delay:.1s"><div class="why-icon">&#9203;</div><div class="why-title">Industry-Leading Lead Times</div><div class="why-desc">Prototypes in 3&ndash;5 business days and production runs up to 40% faster than the industry average with 24/7 operations.</div></div>
+        <div class="why-card reveal" style="transition-delay:.2s"><div class="why-icon">&#128737;</div><div class="why-title">Zero-Defect Quality Culture</div><div class="why-desc">Defect rate below 0.02%. Every product leaves with a full inspection report backed by ISO 9001:2015 certifications.</div></div>
+        <div class="why-card reveal" style="transition-delay:.3s"><div class="why-icon">&#127758;</div><div class="why-title">Global Reach, Local Expertise</div><div class="why-desc">Manufacturing hubs in North America, Europe, and Asia. Logistics network spanning 30+ countries delivers to your door.</div></div>
+        <div class="why-card reveal" style="transition-delay:.4s"><div class="why-icon">&#9881;</div><div class="why-title">Cutting-Edge Technology</div><div class="why-desc">5-axis CNC centres, robotic welding cells, and AI-driven quality inspection &mdash; without the capex burden on your side.</div></div>
+        <div class="why-card reveal" style="transition-delay:.5s"><div class="why-icon">&#128101;</div><div class="why-title">Dedicated Engineering Partnership</div><div class="why-desc">Every client gets a senior project engineer and account manager embedded in your design process from day one.</div></div>
+      </div>
+      <div class="stats-grid" style="margin-top:3.5rem;">
+        <div class="stat-item reveal" style="transition-delay:.0s"><div class="stat-icon">&#127942;</div><div class="stat-num">25+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat-item reveal" style="transition-delay:.1s"><div class="stat-icon">&#128200;</div><div class="stat-num">500+</div><div class="stat-label">Projects Completed</div></div>
+        <div class="stat-item reveal" style="transition-delay:.2s"><div class="stat-icon">&#128101;</div><div class="stat-num">200+</div><div class="stat-label">Happy Clients</div></div>
+        <div class="stat-item reveal" style="transition-delay:.3s"><div class="stat-icon">&#127758;</div><div class="stat-num">30+</div><div class="stat-label">Countries Served</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip">
+    <div class="container">
+      <button class="btn btn-primary" onclick="navigate('contact')">Start a Conversation &rsaquo;</button>
+    </div>
+  </div>
+</div><!-- /page-why-us -->
+
+<!-- ===================== CONTACT PAGE ===================== -->
+<div id="page-contact" class="page">
+  <div class="page-hero noise-bg">
+    <div class="page-hero-glow" style="background:radial-gradient(ellipse at 70% 50%,rgba(139,92,246,.12) 0%,transparent 70%);"></div>
+    <div class="page-hero-content">
+      <button class="back-btn" onclick="navigate('home')">&#8592; Back to Home</button>
+      <div class="section-header">
+        <div class="section-eyebrow">Reach Out</div>
+        <h1 class="section-title">Get in <span class="gradient-text">Touch</span></h1>
+        <div class="section-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="bg-main py-section">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-form-wrap">
+          <div class="contact-form-title">Send Us a Message</div>
+          <div class="contact-form-sub">We typically respond within 2 business hours during working days.</div>
+          <form id="contact-form" onsubmit="submitForm(event)" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <input class="form-input" type="text" id="f-name" placeholder="Your Name" />
+                <span class="form-error" id="err-name"></span>
+              </div>
+              <div class="form-group">
+                <input class="form-input" type="email" id="f-email" placeholder="Email Address" />
+                <span class="form-error" id="err-email"></span>
+              </div>
+            </div>
+            <div style="margin-bottom:.75rem;">
+              <input class="form-input" type="text" placeholder="Company / Project" />
+            </div>
+            <div class="form-group" style="margin-bottom:1rem;">
+              <textarea class="form-textarea" id="f-msg" placeholder="Tell us about your project&hellip;"></textarea>
+              <span class="form-error" id="err-msg"></span>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submit-btn">Send Message &rsaquo;</button>
+          </form>
+        </div>
+
+        <div class="contact-info-wrap">
+          <div class="contact-info-card">
+            <div class="contact-info-title">Contact Details</div>
+            <div class="contact-item"><span class="contact-item-icon">&#128222;</span><div><strong>Phone</strong>+1 (800) 555-9876</div></div>
+            <div class="contact-item"><span class="contact-item-icon">&#9993;</span><div><strong>Email</strong>info@manufacturepro.com</div></div>
+            <div class="contact-item"><span class="contact-item-icon">&#128205;</span><div><strong>HQ Address</strong>1200 Industrial Blvd, Suite 400<br>Detroit, MI 48201, USA</div></div>
+            <div class="contact-item"><span class="contact-item-icon">&#9203;</span><div><strong>Business Hours</strong>Mon&ndash;Fri: 7am &ndash; 6pm EST<br>Production: 24/7</div></div>
+          </div>
+          <div class="map-card">
+            <div class="map-icon">&#128205;</div>
+            <div class="map-title">Detroit, MI &mdash; USA HQ</div>
+            <div class="map-sub">North America &middot; Europe &middot; Asia</div>
+            <div class="map-badges">
+              <span class="map-badge">Detroit</span>
+              <span class="map-badge">Munich</span>
+              <span class="map-badge">Singapore</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-contact -->
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">ManufacturePro</div>
+        <p class="footer-brand-desc">World-class precision manufacturing and industrial automation solutions, trusted by industry leaders across 30+ countries.</p>
+        <div class="footer-socials">
+          <div class="social-btn">in</div>
+          <div class="social-btn">&#120143;</div>
+          <div class="social-btn">f</div>
+          <div class="social-btn">&#9679;</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><button onclick="navigate('about')">About Us</button></li>
+          <li><button onclick="navigate('services')">Services</button></li>
+          <li><button onclick="navigate('industries')">Industries</button></li>
+          <li><button onclick="navigate('why-us')">Why Us</button></li>
+          <li><button onclick="navigate('contact')">Contact</button></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><button onclick="navigate('services')">Precision Manufacturing</button></li>
+          <li><button onclick="navigate('services')">Industrial Automation</button></li>
+          <li><button onclick="navigate('services')">Quality Assurance</button></li>
+          <li><button onclick="navigate('services')">Custom Engineering</button></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Newsletter</div>
+        <p style="color:var(--clr-text-muted);font-size:.75rem;line-height:1.65;margin-bottom:.8rem;">Stay updated with the latest in precision manufacturing.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="Your email" />
+          <button type="button">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; <span id="copy-year"></span> ManufacturePro. All rights reserved. Built with caffeine.ai</div>
+      <div class="footer-certs">
+        <span class="cert-badge">ISO 9001</span>
+        <span class="cert-badge">AS9100D</span>
+        <span class="cert-badge">IATF 16949</span>
+        <span class="cert-badge">ISO 13485</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── copyright year ───
+  document.getElementById('copy-year').textContent = new Date().getFullYear();
+
+  // ─── particles ───
+  (function() {
+    const container = document.getElementById('hero-particles');
+    const count = 24;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 3 + 2;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 10 + 8;
+      const delay = Math.random() * 12;
+      const drift = (Math.random() - 0.5) * 80;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${left}%;
+        animation-duration:${duration}s;
+        animation-delay:-${delay}s;
+        --drift:${drift}px;
+        opacity:0;
+      `;
+      container.appendChild(p);
+    }
+  })();
+
+  // ─── SPA navigation ───
+  const PAGES = ['home','about','services','industries','why-us','contact'];
+  const NAV_IDS = { home:'nl-home', about:'nl-about', services:'nl-services', industries:'nl-industries', 'why-us':'nl-why-us' };
+
+  function navigate(page) {
+    PAGES.forEach(p => {
+      const el = document.getElementById('page-' + p);
+      if (el) el.classList.toggle('active', p === page);
+    });
+    Object.entries(NAV_IDS).forEach(([p, id]) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.classList.toggle('active', p === page);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (page === 'home') startCounters();
+    // re-observe reveals on page change
+    setTimeout(observeReveals, 100);
+  }
+
+  // ─── navbar scroll ───
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ─── mobile hamburger ───
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.getElementById('mobile-overlay').classList.add('open');
+  });
+  function closeMobile() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('mobile-overlay').classList.remove('open');
+  }
+
+  // ─── tabs ───
+  const TAB_NAMES = ['story','team','mission'];
+  function openTab(name) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', TAB_NAMES[i] === name));
+    TAB_NAMES.forEach(n => {
+      const p = document.getElementById('tab-' + n);
+      if (p) p.classList.toggle('active', n === name);
+    });
+  }
+
+  // ─── scroll reveal ───
+  let revealObserver;
+  function observeReveals() {
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.page.active .reveal').forEach(el => {
+      if (!el.classList.contains('visible')) revealObserver.observe(el);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', () => setTimeout(observeReveals, 200));
+  observeReveals();
+
+  // ─── stat counters ───
+  let countersStarted = false;
+  function startCounters() {
+    if (countersStarted) return;
+    countersStarted = true;
+    document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const start = performance.now();
+      const duration = 2200;
+      (function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(ease * target) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      })(performance.now());
+    });
+  }
+  const statsEl = document.getElementById('stats-section');
+  if (statsEl) {
+    new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) startCounters();
+    }, { threshold: 0.3 }).observe(statsEl);
+  }
+
+  // ─── contact form ───
+  function submitForm(e) {
+    e.preventDefault();
+    const name  = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const msg   = document.getElementById('f-msg').value.trim();
+    let valid = true;
+
+    document.getElementById('err-name').textContent  = name  ? '' : 'Name is required';
+    if (!name) valid = false;
+
+    if (!email) {
+      document.getElementById('err-email').textContent = 'Email is required'; valid = false;
+    } else if (!/^[^@]+@[^@]+\.[^@]+$/.test(email)) {
+      document.getElementById('err-email').textContent = 'Invalid email address'; valid = false;
+    } else {
+      document.getElementById('err-email').textContent = '';
+    }
+
+    document.getElementById('err-msg').textContent = msg ? '' : 'Message is required';
+    if (!msg) valid = false;
+    if (!valid) return;
+
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = 'Sending\u2026'; btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = 'Send Message &rsaquo;'; btn.disabled = false;
+      document.getElementById('f-name').value  = '';
+      document.getElementById('f-email').value = '';
+      document.getElementById('f-msg').value   = '';
+      showToast();
+    }, 1400);
+  }
+
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3800);
+  }
+</script>
+</body>
+</html>
